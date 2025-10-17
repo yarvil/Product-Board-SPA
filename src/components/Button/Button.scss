@@ -1,0 +1,38 @@
+.btn {
+  font-size: 16px;
+  color: white;
+  cursor: pointer;
+  padding-block: 16px;
+  width: 192px;
+  border-radius: 8px;
+  text-transform: uppercase;
+  border: none;
+  transition: 0.2s;
+}
+
+.btn--green {
+  width: 225px;
+  background-color: #5cb85c;
+}
+
+.btn--green:hover {
+  background-color: #5fc25f;
+}
+
+.btn--purple {
+  background-color: #8a33fd;
+}
+.btn--purple:hover {
+  background-color: #622baa;
+}
+
+.btn--transparent {
+  color: #451781;
+  background: none;
+  border: 1px solid #3c4242;
+}
+.btn--transparent:hover {
+  color: #ffffff;
+  background-color: #d72b10;
+  border: 1px solid #d72b10;
+}
