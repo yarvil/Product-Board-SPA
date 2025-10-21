@@ -1,7 +1,7 @@
 import React from "react";
-import "./Modal.scss";
+import PropTypes from "prop-types";
 
-export default function ModalWrapper({ children, onClose }) {
+function ModalWrapper({ children, onClose }) {
   return (
     <div className="modal__overlay" onClick={onClose}>
       <div
@@ -13,3 +13,9 @@ export default function ModalWrapper({ children, onClose }) {
     </div>
   );
 }
+ModalWrapper.propTypes = {
+  children: PropTypes.node,
+  onClose: PropTypes.func,
+};
+
+export default ModalWrapper;

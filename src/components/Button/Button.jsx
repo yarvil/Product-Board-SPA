@@ -1,8 +1,9 @@
 import React from "react";
+import PropTypes from "prop-types";
 import classNames from "classnames";
 import "./Button.scss";
 
-export default function Button(props) {
+function Button(props) {
   const { type, className, onClick, children } = props;
 
   return (
@@ -15,3 +16,12 @@ export default function Button(props) {
     </button>
   );
 }
+
+Button.propTypes = {
+  className: PropTypes.string,
+  type: PropTypes.string,
+  onClick: PropTypes.func,
+  children: PropTypes.node,
+};
+
+export default Button;

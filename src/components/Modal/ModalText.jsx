@@ -1,12 +1,9 @@
 import React from "react";
-import "./Modal.scss";
-import Modal from "./Modal";
-import ModalHeader from "./ModalHeader";
-import ModalBody from "./ModalBody";
-import ModalFooter from "./ModalFooter";
+import PropTypes from "prop-types";
+import { Modal, ModalHeader, ModalBody, ModalFooter } from "./index";
 
-export default function ModalText(props) {
-  const { isOpen, onClose, title, text } = props;
+function ModalText(props) {
+  const { isOpen, onClose, title, text, secondaryText, onConfirm } = props;
   return (
     <Modal isOpen={isOpen} onClose={onClose}>
       <ModalHeader></ModalHeader>
@@ -14,7 +11,18 @@ export default function ModalText(props) {
         <h2 className="modal__title">{title}</h2>
         <p className="modal__subtitle">{text}</p>
       </ModalBody>
-      <ModalFooter firstText="ADD TO FAVORITE" />
+      <ModalFooter secondaryText={secondaryText} onConfirm={onConfirm} />
     </Modal>
   );
 }
+
+ModalText.propTypes = {
+  isOpen: PropTypes.bool,
+  onClose: PropTypes.func,
+  onConfirm: PropTypes.func,
+  title: PropTypes.string,
+  text: PropTypes.string,
+  secondaryText: PropTypes.string,
+};
+
+export default ModalText;

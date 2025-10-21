@@ -1,22 +1,30 @@
 import React from "react";
-import "./Modal.scss";
 import Button from "../Button/Button";
+import PropTypes from "prop-types";
 
-export default function ModalFooter(props) {
-  const { firstText, secondaryText, firstClick, secondaryClick, onClose } =
-    props;
+function ModalFooter(props) {
+  const { firstText, secondaryText, onClose, onConfirm } = props;
   return (
     <div className="modal__footer">
       {firstText && (
-        <Button className="btn--purple" onClick={firstClick || onClose}>
+        <Button className="btn--transparent" onClick={onClose}>
           {firstText}
         </Button>
       )}
       {secondaryText && (
-        <Button className="btn--transparent" onClick={secondaryClick}>
+        <Button className="btn--purple" onClick={onConfirm}>
           {secondaryText}
         </Button>
       )}
     </div>
   );
 }
+
+ModalFooter.propTypes = {
+  firstText: PropTypes.string,
+  secondaryText: PropTypes.string,
+  onClose: PropTypes.func,
+  onConfirm: PropTypes.func,
+};
+
+export default ModalFooter;

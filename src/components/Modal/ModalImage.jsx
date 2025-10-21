@@ -1,12 +1,18 @@
 import React from "react";
-import "./Modal.scss";
-import Modal from "./Modal";
-import ModalHeader from "./ModalHeader";
-import ModalBody from "./ModalBody";
-import ModalFooter from "./ModalFooter";
+import PropTypes from "prop-types";
+import { Modal, ModalHeader, ModalBody, ModalFooter } from "./index";
 
-export default function ModalImage(props) {
-  const { isOpen, onClose, imgSrc, title, text } = props;
+function ModalImage(props) {
+  const {
+    isOpen,
+    onClose,
+    onConfirm,
+    imgSrc,
+    title,
+    text,
+    firstText,
+    secondaryText,
+  } = props;
   return (
     <Modal isOpen={isOpen} onClose={onClose}>
       <ModalHeader></ModalHeader>
@@ -16,10 +22,24 @@ export default function ModalImage(props) {
         <p className="modal__subtitle">{text}</p>
       </ModalBody>
       <ModalFooter
-        firstText="NO, CANCEL"
+        firstText={firstText}
         onClose={onClose}
-        secondaryText="YES, DELETE"
+        onConfirm={onConfirm}
+        secondaryText={secondaryText}
       />
     </Modal>
   );
 }
+
+ModalImage.propTypes = {
+  isOpen: PropTypes.bool,
+  onClose: PropTypes.func,
+  onConfirm: PropTypes.func,
+  imgSrc: PropTypes.string,
+  title: PropTypes.string,
+  text: PropTypes.string,
+  firstText: PropTypes.string,
+  secondaryText: PropTypes.string,
+};
+
+export default ModalImage;

@@ -1,10 +1,11 @@
 import React from "react";
 import "./Modal.scss";
-import ModalWrapper from "./ModalWrapper";
-import ModalClose from "./ModalClose";
+import { ModalWrapper, ModalClose } from "./index";
+import PropTypes from "prop-types";
 
-export default function Modal(props) {
+function Modal(props) {
   const { isOpen, onClose, children } = props;
+
   if (!isOpen) {
     return null;
   }
@@ -15,3 +16,11 @@ export default function Modal(props) {
     </ModalWrapper>
   );
 }
+
+Modal.propTypes = {
+  isOpen: PropTypes.bool,
+  onClose: PropTypes.func,
+  children: PropTypes.node,
+};
+
+export default Modal;

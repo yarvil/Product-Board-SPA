@@ -1,0 +1,82 @@
+[
+  {
+    "id": 1,
+    "name": "Худі утеплене чоловіче Puma",
+    "price": 2179,
+    "image": "/images/products/571571510.webp",
+    "sku": 100001,
+    "color": "Grey"
+  },
+  {
+    "id": 2,
+    "name": "Спортивні штани чоловічі Puma",
+    "price": 1929,
+    "image": "/images/products/571609993.webp",
+    "sku": 100002,
+    "color": "Grey"
+  },
+  {
+    "id": 3,
+    "name": "Худі утеплене оверсайз чоловіче Adidas",
+    "price": 2099,
+    "image": "/images/products/565434160.webp",
+    "sku": 100003,
+    "color": "Black"
+  },
+  {
+    "id": 4,
+    "name": "Світшот оверсайз на флісі чоловічий Adidas",
+    "price": 2159,
+    "image": "/images/products/501169293.webp",
+    "sku": 100004,
+    "color": "Black"
+  },
+  {
+    "id": 5,
+    "name": "Спортивний костюм чоловічий Adidas",
+    "price": 3059,
+    "image": "/images/products/565412884.webp",
+    "sku": 100005,
+    "color": "Blue"
+  },
+  {
+    "id": 6,
+    "name": "Куртка демісезонна чоловіча Adidas",
+    "price": 3887,
+    "image": "/images/products/589072984.webp",
+    "sku": 100006,
+    "color": "Silver"
+  },
+  {
+    "id": 7,
+    "name": "Куртка демісезонна чоловіча Columbia",
+    "price": 5127,
+    "image": "/images/products/463695664.webp",
+    "sku": 100007,
+    "color": "Blue"
+  },
+  {
+    "id": 8,
+    "name": "Вітрівка чоловіча Columbia",
+    "price": 2409,
+    "image": "/images/products/518818017.webp",
+    "sku": 100008,
+    "color": "Grey"
+  },
+  {
+    "id": 9,
+    "name": "Світшот чоловічий Happiness",
+    "price": 399,
+    "image": "/images/products/526511921.webp",
+    "sku": 100009,
+    "color": "Green"
+  },
+  {
+    "id": 10,
+    "name": "Толстовка на флісі на блискавці чоловіча Puma",
+    "price": 2177,
+    "image": "/images/products/571610616.webp",
+    "sku": 100010,
+    "color": "Red"
+  }
+]

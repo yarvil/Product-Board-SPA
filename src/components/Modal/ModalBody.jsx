@@ -1,6 +1,12 @@
 import React from "react";
-import "./Modal.scss";
+import PropTypes from "prop-types";
 
-export default function ModalBody({ children }) {
+function ModalBody({ children }) {
   return <div className="modal__body">{children}</div>;
 }
+
+ModalBody.propTypes = {
+  children: PropTypes.node,
+};
+
+export default ModalBody;

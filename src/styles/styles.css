@@ -66,3 +66,13 @@ p {
 #__next {
   isolation: isolate;
 }
+
+body {
+  background-color: #fff;
+}
+
+.container {
+  width: 1440px;
+  margin: 0 auto;
+  padding-inline: 50px;
+}

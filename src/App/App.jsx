@@ -1,44 +1,77 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import "./App.scss";
-import Button from "../components/Button/Button";
-import imgSrc from "../images/placeholder.png";
-import ModalImage from "../components/Modal/ModalImage";
 import ModalText from "../components/Modal/ModalText";
+import ProductBoard from "../components/Products/ProductBoard";
+import Header from "../components/Header/Header";
 
 export default function App() {
   const [isFirstModalOpen, setIsFirstModalOpen] = useState(false);
-  const [isSecondModalOpen, setIsSecondModalOpen] = useState(false);
+  const [selectedProduct, setSelectedProduct] = useState(null);
+  const [products, setProducts] = useState([]);
+  const [favorites, setFavorites] = useState([]);
+  const [cart, setCart] = useState([]);
+
+  function handleOpenModal(product) {
+    setSelectedProduct(product);
+    setIsFirstModalOpen(true);
+  }
+
+  function handleCloseModal() {
+    setSelectedProduct(null);
+    setIsFirstModalOpen(false);
+  }
+
+  function handleAddToCart(product) {
+    const updated = [...cart, product];
+    setCart(updated);
+    localStorage.setItem("cart", JSON.stringify(updated));
+    setSelectedProduct(null);
+    setIsFirstModalOpen(false);
+  }
+
+  function toggleFavorites(product) {
+    let updated;
+    if (favorites.some((fav) => fav.id === product.id)) {
+      updated = favorites.filter((fav) => fav.id !== product.id);
+    } else {
+      updated = [...favorites, product];
+    }
+    localStorage.setItem("favorites", JSON.stringify(updated));
+    setFavorites(updated);
+  }
+
+  useEffect(() => {
+    fetch("/products.json")
+      .then((result) => result.json())
+      .then((data) => setProducts(data));
+  }, []);
+
+  useEffect(() => {
+    const savedFavorites = JSON.parse(localStorage.getItem("favorites")) || [];
+    const savedCart = JSON.parse(localStorage.getItem("cart")) || [];
+    setCart(savedCart);
+    setFavorites(savedFavorites);
+  }, []);
+
   return (
     <>
-      <div className="btn-wrapper">
-        <Button
-          onClick={() => setIsFirstModalOpen(true)}
-          className="btn--green"
-          type="button"
-        >
-          Open first modal
-        </Button>
-        <Button
-          onClick={() => setIsSecondModalOpen(true)}
-          className="btn--green"
-          type="button"
-        >
-          Open second modal
-        </Button>
-      </div>
-      <ModalImage
-        isOpen={isFirstModalOpen}
-        onClose={() => setIsFirstModalOpen(false)}
-        imgSrc={imgSrc}
-        title="Product Delete!"
-        text="By clicking the “Yes, Delete” button, PRODUCT NAME will be deleted."
+      <Header favorites={favorites} cart={cart} />
+      <ProductBoard
+        products={products}
+        onOpenModal={handleOpenModal}
+        favorites={favorites}
+        onToggleFavorites={toggleFavorites}
       />
-      <ModalText
-        isOpen={isSecondModalOpen}
-        onClose={() => setIsSecondModalOpen(false)}
-        title='Add Product "NAME"'
-        text="Description for you product"
-      />
+      {isFirstModalOpen && selectedProduct && (
+        <ModalText
+          isOpen={isFirstModalOpen}
+          onClose={handleCloseModal}
+          onConfirm={() => handleAddToCart(selectedProduct)}
+          secondaryText="Add to cart"
+          title={selectedProduct.name}
+          text="Do you want to add this item in your cart?"
+        />
+      )}
     </>
   );
 }

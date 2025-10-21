@@ -1,11 +1,17 @@
 import React from "react";
 import closeIcon from "../../images/close_icon.svg";
-import "./Modal.scss";
+import PropTypes from "prop-types";
 
-export default function ModalClose({ onClick }) {
+function ModalClose({ onClick }) {
   return (
     <button className="modal__close" onClick={onClick}>
       <img src={closeIcon} />
     </button>
   );
 }
+
+ModalClose.propTypes = {
+  onClick: PropTypes.func,
+};
+
+export default ModalClose;
