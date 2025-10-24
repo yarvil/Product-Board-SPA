@@ -1,0 +1,51 @@
+.cart {
+  margin-top: 40px;
+}
+
+.cart__card {
+  margin-bottom: 20px;
+  height: 200px;
+  display: flex;
+  gap: 20px;
+}
+
+.cart__card-title {
+  margin-bottom: 15px;
+}
+
+.cart__card-info {
+  margin-bottom: 15px;
+}
+
+.cart__card-footer {
+  margin-left: auto;
+}
+
+.cart__card img {
+  height: 100%;
+}
+
+.cart__card-btn {
+  color: black;
+  width: 100%;
+  padding: 10px;
+}
+.cart__card-btn:hover {
+  color: whitesmoke;
+  background-color: #d72b10;
+  width: 100%;
+  padding: 10px;
+}
+
+.cart__card-price {
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  background-color: #f6f6f6;
+}
+
+.cart__card-price::after {
+  content: " ₴";
+}

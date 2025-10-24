@@ -55,7 +55,7 @@
 }
 
 .product__card-price::after {
-  content: "₴";
+  content: " ₴";
 }
 
 .product__card-color {
@@ -79,6 +79,18 @@
   cursor: pointer;
   background-color: white;
   border-radius: 50%;
+  display: flex;
+  align-items: center;
+
+  &-icon {
+    color: #807d7e;
+    width: 34px;
+    height: 34px;
+  }
+  &-icon--filled {
+    width: 34px;
+    height: 34px;
+  }
 }
 
 .product__card-fav img {

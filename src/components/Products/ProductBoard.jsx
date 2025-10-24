@@ -7,14 +7,16 @@ function ProductBoard(props) {
   const { products, onOpenModal, onToggleFavorites, favorites } = props;
 
   return (
-    <div className="product__board container">
+    <div className="product__board">
       {products.map((product) => (
         <ProductCard
+          className="product"
           key={product.id}
           product={product}
           onOpenModal={onOpenModal}
           favorites={favorites}
           onToggleFavorites={onToggleFavorites}
+          btnText="Add to card"
         />
       ))}
     </div>
