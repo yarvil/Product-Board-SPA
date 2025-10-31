@@ -2,24 +2,40 @@ import React from "react";
 import Button from "../Button/Button";
 import PropTypes from "prop-types";
 import classNames from "classnames";
-import IconFavorites from "../../../public/images/icons/star.svg?react";
-import IconFavoritesFill from "../../../public/images/icons/star-fill.svg?react";
-import CloseIcon from "../../../public/images/icons/x-lg.svg?react";
+import IconFavorites from "./icons/star.svg?react";
+import IconFavoritesFill from "./icons/star-fill.svg?react";
+import CloseIcon from "./icons/x-lg.svg?react";
+import { useDispatch, useSelector } from "react-redux";
+import { selectorFavorites } from "@store/selectors";
+import {
+  actionToggleFavorite,
+  actionOpenFirstModal,
+  actionOpenSecondModal,
+} from "@store/slices/app.slice";
 
 function ProductCard(props) {
-  const {
-    product,
-    onOpenModal,
-    favorites = [],
-    onToggleFavorites,
-    className,
-    btnText,
-  } = props;
+  const { product, className, btnText } = props;
+
+  const favorites = useSelector(selectorFavorites);
+  const dispatch = useDispatch();
+
   const isFavorite = favorites.some((fav) => fav.id === product.id);
   let price = product.price;
 
   if (product.count) {
     price = product.count * price;
+  }
+
+  function handleToggleFavorites() {
+    dispatch(actionToggleFavorite(product));
+  }
+
+  function handleOpenModal() {
+    if (className === "cart") {
+      dispatch(actionOpenSecondModal(product));
+    } else {
+      dispatch(actionOpenFirstModal(product));
+    }
   }
 
   return (
@@ -28,7 +44,7 @@ function ProductCard(props) {
         <Button
           className="product__card-fav"
           type="button"
-          onClick={() => onToggleFavorites(product)}
+          onClick={handleToggleFavorites}
         >
           {isFavorite ? (
             <IconFavoritesFill className="product__card-fav-icon" />
@@ -61,7 +77,7 @@ function ProductCard(props) {
             "btn--purple": btnText,
           })}
           type="button"
-          onClick={() => onOpenModal(product)}
+          onClick={handleOpenModal}
         >
           {btnText || <CloseIcon />}
         </Button>
@@ -72,9 +88,6 @@ function ProductCard(props) {
 
 ProductCard.propTypes = {
   product: PropTypes.object,
-  onOpenModal: PropTypes.func,
-  favorites: PropTypes.array,
-  onToggleFavorites: PropTypes.func,
   className: PropTypes.string,
   btnText: PropTypes.string,
 };

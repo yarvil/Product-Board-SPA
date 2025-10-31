@@ -1,24 +1,18 @@
-import React from "react";
-import ProductBoard from "../../components/Products/ProductBoard";
-import PropTypes from "prop-types";
+import React, { useEffect } from "react";
+import ProductBoard from "components/Products/ProductBoard";
+import { useDispatch, useSelector } from "react-redux";
+import { selectorProducts } from "@store/selectors";
+import { actionFetchProducts } from "@store/slices/app.slice";
 
-function Home(props) {
-  const { products, onOpenModal, favorites, onToggleFavorites } = props;
-  return (
-    <ProductBoard
-      products={products}
-      onOpenModal={onOpenModal}
-      favorites={favorites}
-      onToggleFavorites={onToggleFavorites}
-    />
-  );
+function Home() {
+  const products = useSelector(selectorProducts);
+
+  const dispatch = useDispatch();
+  useEffect(() => {
+    dispatch(actionFetchProducts());
+  }, [dispatch]);
+
+  return <ProductBoard products={products} />;
 }
-
-Home.propTypes = {
-  products: PropTypes.array,
-  onOpenModal: PropTypes.func,
-  favorites: PropTypes.array,
-  onToggleFavorites: PropTypes.func,
-};
 
 export default Home;

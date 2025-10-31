@@ -1,12 +1,14 @@
 import React from "react";
+import { useSelector } from "react-redux";
+import { selectorFavorites, selectorCart } from "@store/selectors";
 import "./Header.scss";
-import PropTypes from "prop-types";
 import { NavLink } from "react-router";
-import IconCart from "../../../public/images/icons/cart.svg?react";
-import IconFavorites from "../../../public/images/icons/star.svg?react";
+import IconCart from "./icons/cart.svg?react";
+import IconFavorites from "./icons/star.svg?react";
 
-function Header(props) {
-  const { favorites, cart } = props;
+function Header() {
+  const cart = useSelector(selectorCart);
+  const favorites = useSelector(selectorFavorites);
   const totalCountCart = cart.reduce((sum, item) => sum + item.count, 0);
 
   return (
@@ -45,10 +47,5 @@ function Header(props) {
     </header>
   );
 }
-
-Header.propTypes = {
-  favorites: PropTypes.array,
-  cart: PropTypes.array,
-};
 
 export default Header;

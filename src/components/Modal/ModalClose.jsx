@@ -1,11 +1,11 @@
 import React from "react";
-import closeIcon from "../../images/close_icon.svg";
+import CloseIcon from "./icons/close_icon.svg?react";
 import PropTypes from "prop-types";
 
 function ModalClose({ onClick }) {
   return (
     <button className="modal__close" onClick={onClick}>
-      <img src={closeIcon} />
+      <CloseIcon />
     </button>
   );
 }

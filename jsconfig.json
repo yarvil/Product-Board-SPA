@@ -1,0 +1,13 @@
+{
+  "compilerOptions": {
+    "baseUrl": "./src",
+    "paths": {
+      "components/*": ["components/*"],
+      "pages/*": ["pages/*"],
+      "styles/*": ["styles/*"],
+      "@store/*": ["./src/store/*"],
+      "helpers/*": ["./src/helpers/*"],
+      "router/*": ["./src/router/*"]
+    }
+  }
+}
