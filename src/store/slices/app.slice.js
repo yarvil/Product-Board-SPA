@@ -65,6 +65,14 @@ const appSlice = createSlice({
 
       localStorage.setItem("cart", JSON.stringify(state.cart));
     },
+    actionCheckout: (state) => {
+      const checkoutItems = JSON.parse(localStorage.getItem("cart")).map(
+        (item) => item.name + " " + `(${item.count}) `
+      );
+      console.log(`Придбані товари: ${checkoutItems}`);
+      state.cart = [];
+      localStorage.removeItem("cart");
+    },
   },
   extraReducers: (builder) => {
     builder.addCase(actionFetchProducts.fulfilled, (state, { payload }) => {
@@ -80,6 +88,7 @@ export const {
   actionToggleFavorite,
   actionAddToCart,
   actionRemoveFromCart,
+  actionCheckout,
 } = appSlice.actions;
 
 export default appSlice.reducer;

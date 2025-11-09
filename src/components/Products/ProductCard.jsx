@@ -62,7 +62,7 @@ function ProductCard(props) {
       <div className={classNames(`${className}__card-desc`)}>
         <div className={classNames(`${className}__card-info`)}>
           <h3 className={classNames(`${className}__card-title`)}>
-            {product.name} {product.count > 0 && `(${product.count})`}
+            {product.name} {product.count > 0 && `(x${product.count})`}
           </h3>
           <p className={classNames(`${className}__card-color`)}>
             Color: {product.color}
