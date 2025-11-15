@@ -18,6 +18,7 @@ export default defineConfig({
       "@store": path.resolve(__dirname, "./src/store"),
       helpers: path.resolve(__dirname, "./src/helpers"),
       router: path.resolve(__dirname, "./src/router"),
+      context: path.resolve(__dirname, "./src/context"),
     },
   },
 });

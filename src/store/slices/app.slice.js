@@ -1,7 +1,7 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
-import { sendRequest } from "helpers/sendRequest";
+import { sendRequest } from "../../helpers/sendRequest";
 
-const initialState = {
+export const initialState = {
   isFirstModalOpen: false,
   isSecondModalOpen: false,
   favorites: JSON.parse(localStorage.getItem("favorites")) || [],

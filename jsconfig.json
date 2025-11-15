@@ -7,7 +7,8 @@
       "styles/*": ["styles/*"],
       "@store/*": ["./src/store/*"],
       "helpers/*": ["./src/helpers/*"],
-      "router/*": ["./src/router/*"]
+      "router/*": ["./src/router/*"],
+      "context/*": ["./src/context/*"]
     }
   }
 }
